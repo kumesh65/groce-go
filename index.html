@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Opening groce.store…</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:48px">
+<p>Opening groce.store…</p>
+<script>
+  // go.groce.store/p/<product>?variantId=...  ->  www.groce.store/product-page/<product>?variantId=...
+  var m = location.pathname.match(/^\/p\/([^\/]+)/);
+  var target = 'https://www.groce.store' + (m ? '/product-page/' + m[1] + location.search : '');
+  location.replace(target);
+</script>
+<noscript><a href="https://www.groce.store">Continue to groce.store</a></noscript>
+</body></html>
